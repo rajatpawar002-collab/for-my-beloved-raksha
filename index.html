@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Apeksha 🌸</title>
+
+<style>
+:root{
+  --bg1:#fdeff9;
+  --bg2:#ecf5ff;
+  --accent:#ff5f9e;
+  --soft:#f7f8ff;
+  --text:#333;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Segoe UI',system-ui;
+  min-height:100vh;
+  background:linear-gradient(120deg,var(--bg1),var(--bg2));
+}
+.container{max-width:900px;margin:auto;padding:20px}
+.card{
+  background:#fff;
+  border-radius:22px;
+  padding:24px;
+  margin-bottom:20px;
+  box-shadow:0 15px 40px rgba(0,0,0,.12);
+}
+.center{text-align:center}
+.btn{
+  display:inline-block;
+  background:linear-gradient(90deg,var(--accent),#ff9fc8);
+  color:#fff;
+  padding:12px 24px;
+  border-radius:999px;
+  text-decoration:none;
+  margin:8px;
+  cursor:pointer;
+}
+
+/* Sections */
+.section{display:none}
+.section:target{display:block}
+
+/* Menu grid */
+.menu{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:12px;
+}
+
+/* Emoji rain */
+.rain{
+  position:relative;
+  height:220px;
+  background:var(--soft);
+  border-radius:18px;
+  overflow:hidden;
+}
+.drop{
+  position:absolute;
+  top:-20px;
+  font-size:30px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(260px);opacity:0}
+}
+
+/* Diary */
+.diary{
+  background:var(--soft);
+  padding:22px;
+  border-radius:18px;
+  white-space:pre-line;
+  line-height:1.9;
+}
+
+/* Countdown */
+.timer{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.timebox{background:var(--soft);padding:10px 14px;border-radius:14px;min-width:80px}
+.timebox b{font-size:1.4rem}
+
+/* Text area */
+textarea{
+  width:100%;
+  min-height:140px;
+  border-radius:14px;
+  border:1px solid #ddd;
+  padding:14px;
+  font-family:inherit;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HOME -->
+<div class="card center">
+  <h1>For Apeksha 🌸</h1>
+  <p>❤️ Apeksha, I love you. I care for you. I respect your peace.</p>
+  <p style="font-style:italic;color:#777">— from Rajat</p>
+  <a href="#menu" class="btn">Next ➜</a>
+</div>
+
+<!-- MENU -->
+<div id="menu" class="card section">
+  <h2 class="center">Choose anything 🤍</h2>
+  <div class="menu">
+    <a href="#hug" class="btn">🤍 Hug</a>
+    <a href="#kiss" class="btn">💋 Kiss</a>
+    <a href="#reasons" class="btn">🌷 101 Reasons</a>
+    <a href="#birthday" class="btn">🎂 Birthday</a>
+    <a href="#ca" class="btn">📘 CA Motivation</a>
+    <a href="#day" class="btn">🫶 How was your day?</a>
+    <a href="#travel" class="btn">🌍 Travel</a>
+    <a href="#kavita" class="btn">📝 Kavita</a>
+  </div>
+</div>
+
+<!-- HUG -->
+<div id="hug" class="card section center">
+  <h2>🤍 A Warm Hug</h2>
+  <div class="rain" id="hugRain"></div>
+  <button class="btn" onclick="emojiRain('🤍','hugRain');playAudio('hugAudio')">Get a Hug</button>
+</div>
+
+<!-- KISS -->
+<div id="kiss" class="card section center">
+  <h2>💋 A Gentle Kiss</h2>
+  <div class="rain" id="kissRain"></div>
+  <button class="btn" onclick="emojiRain('💋','kissRain');playAudio('kissAudio')">Get a Kiss</button>
+</div>
+
+<!-- REASONS -->
+<div id="reasons" class="card section">
+  <h2 class="center">🌷 101 Reasons</h2>
+  <p><b>Today’s reason:</b></p>
+  <p>Your sparkling eyes that always made my world brighter.</p>
+</div>
+
+<!-- BIRTHDAY -->
+<div id="birthday" class="card section center">
+  <h2>🎂 Birthday Countdown – 17 April</h2>
+  <div class="timer">
+    <div class="timebox"><b id="d">0</b>Days</div>
+    <div class="timebox"><b id="h">0</b>Hours</div>
+    <div class="timebox"><b id="m">0</b>Minutes</div>
+    <div class="timebox"><b id="s">0</b>Seconds</div>
+  </div>
+  <p style="margin-top:12px">On this day, something special will happen 🌸</p>
+</div>
+
+<!-- CA -->
+<div id="ca" class="card section center">
+  <h2>📘 CA Motivation</h2>
+  <p>You are capable of becoming an amazing CA.<br>
+     One focused day at a time. I believe in you.</p>
+</div>
+
+<!-- HOW WAS YOUR DAY -->
+<div id="day" class="card section">
+  <h2 class="center">🫶 How was your day?</h2>
+  <p>Are you okay? 🤍<br>Did you eat properly? 🍽️<br>Everything alright today?</p>
+  <textarea placeholder="You can write about your day here…"></textarea>
+</div>
+
+<!-- TRAVEL -->
+<div id="travel" class="card section center">
+  <h2>🌍 Your Travel Dreams</h2>
+  <p>Paris • Switzerland • Iceland • Maldives • Bali • Santorini</p>
+</div>
+
+<!-- KAVITA -->
+<div id="kavita" class="card section">
+  <h2 class="center">🌷 तू आणि मी – एक शांत आठवण 🌙</h2>
+  <div class="diary">
+मी शांत होतो… 🤍  
+पण तुझ्यासोबत शब्द थांबत नव्हते.
+
+मी जास्त बोलायचो,  
+तू कधी ऐकणं थांबवलंस नाहीस.
+
+तुझ्या मिठीत  
+घर असल्यासारखं वाटायचं.
+
+Mumbai–Satara अंतर होतं,  
+पण मनात कधी नव्हतं.
+
+आपण भांडलो,  
+कारण प्रेम होतं.
+
+आज ही कविता वचन नाही,  
+ती फक्त आठवण आहे.
+
+तुझ्या स्वप्नांसाठी,  
+तुझ्या CA होण्याच्या प्रवासासाठी,  
+मनापासून शुभेच्छा.
+
+— शांतपणे, तुझ्यासाठी. 🤍
+  </div>
+</div>
+
+<audio id="hugAudio" src="https://cdn.pixabay.com/download/audio/2021/08/04/audio_5a1a6b96a7.mp3"></audio>
+<audio id="kissAudio" src="https://cdn.pixabay.com/download/audio/2021/08/09/audio_28b7b20b9b.mp3"></audio>
+
+</div>
+
+<script>
+function emojiRain(emoji, containerId){
+  const box=document.getElementById(containerId);
+  box.innerHTML='';
+  for(let i=0;i<20;i++){
+    const d=document.createElement('div');
+    d.className='drop';
+    d.textContent=emoji;
+    d.style.left=Math.random()*100+'%';
+    d.style.animationDuration=(2+Math.random()*2)+'s';
+    box.appendChild(d);
+  }
+}
+function playAudio(id){
+  const a=document.getElementById(id);
+  a.currentTime=0;
+  a.play();
+}
+
+// Birthday countdown
+function updateCountdown(){
+  const now=new Date();
+  let y=now.getFullYear();
+  const target=new Date(y,3,17);
+  if(now>target)target.setFullYear(y+1);
+  const diff=target-now;
+  d.textContent=Math.floor(diff/86400000);
+  h.textContent=Math.floor(diff%86400000/3600000);
+  m.textContent=Math.floor(diff%3600000/60000);
+  s.textContent=Math.floor(diff%60000/1000);
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+</script>
+
+</body>
+</html>
